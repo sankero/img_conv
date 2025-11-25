@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>画像形式変換ツール - Image Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️ 画像形式変換ツール</h1>
+            <p class="subtitle">ブラウザ上で安全に画像を変換 - サーバーにアップロードされません</p>
+        </header>
+
+        <main>
+            <!-- Drop Zone -->
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h2>ファイルをドラッグ＆ドロップ</h2>
+                    <p>または</p>
+                    <button id="fileSelectBtn" class="btn btn-primary">ファイルを選択</button>
+                    <input type="file" id="fileInput" accept="image/*" multiple hidden>
+                    <p class="supported-formats">対応形式: BMP, PNG, JPG, GIF, WebP, SVG, TIFF</p>
+                </div>
+            </div>
+
+            <!-- Conversion Options -->
+            <div id="conversionOptions" class="conversion-options hidden">
+                <h3>変換設定</h3>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <label for="outputFormat">出力形式:</label>
+                        <select id="outputFormat" class="select-format">
+                            <option value="png">PNG</option>
+                            <option value="jpeg">JPEG</option>
+                            <option value="webp">WebP</option>
+                            <option value="bmp">BMP</option>
+                            <option value="gif">GIF</option>
+                            <option value="svg">SVG (元画像がSVGの場合)</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group" id="qualityOption">
+                        <label for="quality">画質 (<span id="qualityValue">90</span>%):</label>
+                        <input type="range" id="quality" min="1" max="100" value="90" class="slider">
+                    </div>
+
+                    <div class="option-group">
+                        <label for="resizeOption">
+                            <input type="checkbox" id="resizeOption">
+                            リサイズする
+                        </label>
+                    </div>
+
+                    <div class="option-group resize-controls hidden" id="resizeControls">
+                        <label for="width">幅 (px):</label>
+                        <input type="number" id="width" min="1" placeholder="自動">
+                        <label for="height">高さ (px):</label>
+                        <input type="number" id="height" min="1" placeholder="自動">
+                        <label>
+                            <input type="checkbox" id="maintainAspectRatio" checked>
+                            縦横比を維持
+                        </label>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="convertBtn" class="btn btn-primary">変換開始</button>
+                    <button id="clearBtn" class="btn btn-secondary">クリア</button>
+                </div>
+            </div>
+
+            <!-- File List -->
+            <div id="fileList" class="file-list hidden">
+                <h3>ファイル一覧</h3>
+                <div id="fileItems"></div>
+            </div>
+
+            <!-- Progress -->
+            <div id="progressSection" class="progress-section hidden">
+                <h3>変換進捗</h3>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <p id="progressText">0 / 0</p>
+            </div>
+
+            <!-- Results -->
+            <div id="resultsSection" class="results-section hidden">
+                <h3>変換完了</h3>
+                <div id="resultItems"></div>
+                <button id="downloadAllBtn" class="btn btn-primary">すべてダウンロード</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>
+                <strong>プライバシー:</strong> すべての変換はブラウザ上で行われます。
+                画像はサーバーにアップロードされません。
+            </p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
